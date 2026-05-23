@@ -1,0 +1,11 @@
+trigger Accounttrigger on Account (before insert ,before update) {
+   //AccountTrigger Updated.
+  if(trigger.isBefore && trigger.isInsert ){
+   preventionHandler.beforeInsert(trigger.new);
+}
+
+if(trigger.isBefore && trigger.isUpdate ){
+   preventionHandler.beforeUpdate(trigger.new, trigger.oldMap);
+}
+
+}
